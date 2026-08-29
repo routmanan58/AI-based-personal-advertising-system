@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>User Register</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>Menu</h2>
+
+<a href="/login">Login Page</a>
+<a href="/register">Register</a>
+
+</div>
+
+<div class="main">
+
+<h2>Enter Your Interests</h2>
+
+<form method="POST" onsubmit="return validateRegister()">
+
+<label>Name</label><br>
+<input type="text" id="name" name="name" required>
+
+<br><br>
+
+<label>Interest</label><br>
+
+<select id="interest" name="interest">
+
+<option value="technology">Technology</option>
+<option value="fashion">Fashion</option>
+<option value="gaming">Gaming</option>
+<option value="finance">Finance</option>
+
+</select>
+
+<br><br>
+
+<button type="submit">Register</button>
+
+</form>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

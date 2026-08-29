@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Dashboard</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>Menu</h2>
+
+<a href="/login">Login Page</a>
+<a href="/register">Register</a>
+
+</div>
+
+<div class="main">
+
+<h1>Welcome to AI Based Personal Advertising System Dashboard</h1>
+
+<h2>Recommended Ads For You</h2>
+
+<ul>
+
+{% for ad in ads %}
+<li>{{ ad }}</li>
+{% endfor %}
+
+</ul>
+
+</div>
+
+</body>
+</html>
