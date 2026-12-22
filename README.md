@@ -40,7 +40,7 @@ pytest -q
 
 ## Deploy to Vercel
 
-The Flask application is in the repository root as `app.py`; `requirements.txt` declares the Python dependencies and `vercel.json` sets the function options.
+The Flask application lives in the repository root as `app.py`, and `api/index.py` exposes it as a Vercel Python Function. `vercel.json` rewrites incoming paths to that function; `requirements.txt` declares its dependencies.
 
 This application intentionally **does not use SQLite on Vercel**. Serverless function filesystems are not a durable shared database. Configure a managed PostgreSQL database (for example, a Neon or Supabase PostgreSQL project) and add these environment variables in **Vercel → Project → Settings → Environment Variables**:
 
@@ -79,6 +79,7 @@ After deployment, verify:
 ```text
 .
 ├── app.py
+├── api/index.py
 ├── ads_data.py
 ├── requirements.txt
 ├── requirements-dev.txt
