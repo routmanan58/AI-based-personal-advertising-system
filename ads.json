@@ -1,4 +1,0 @@
-import json
-
-with open("ads.json") as f:
-    ads_data = json.load(f)

@@ -1,53 +1,38 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-<title>Login Page</title>
-
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login | AI Personal Advertising System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-
 <body>
-
 <div class="sidebar">
-
-<h2>Menu</h2>
-
-<a href="/login">Login Page</a>
-<a href="/register">Register</a>
-
+    <h2>Menu</h2>
+    <a href="{{ url_for('home') }}">Home</a>
+    <a href="{{ url_for('login') }}">Login</a>
+    <a href="{{ url_for('register') }}">Register</a>
 </div>
-
-<div class="main">
-
-<div class="login-box">
-
-<h2>Login</h2>
-
-<form method="POST" onsubmit="return validateLogin()">
-
-<label>User ID</label><br>
-<input type="text" id="username" name="name" required>
-
-<br><br>
-
-<label>Password</label><br>
-<input type="password" id="password" name="password" required>
-
-<br><br>
-
-<button type="submit" style="background:blue;color:white;">
-Login
-</button>
-
-</form>
-
-</div>
-
-</div>
-
-<script src="{{ url_for('static', filename='script.js') }}"></script>
-
+<main class="main">
+    <div class="login-box">
+        <h2>Login</h2>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <p role="alert" class="{{ category }}">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+        <form method="POST" action="{{ url_for('login') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <label for="username">Username</label><br>
+            <input type="text" id="username" name="name" minlength="3" maxlength="40" autocomplete="username" required>
+            <br><br>
+            <label for="password">Password</label><br>
+            <input type="password" id="password" name="password" autocomplete="current-password" required>
+            <br><br>
+            <button type="submit">Login</button>
+        </form>
+        <p>New here? <a href="{{ url_for('register') }}">Create an account</a>.</p>
+    </div>
+</main>
 </body>
 </html>
