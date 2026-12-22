@@ -1,55 +1,44 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-<title>User Register</title>
-
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Register | AI Personal Advertising System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-
 <body>
-
 <div class="sidebar">
-
-<h2>Menu</h2>
-
-<a href="/login">Login Page</a>
-<a href="/register">Register</a>
-
+    <h2>Menu</h2>
+    <a href="{{ url_for('home') }}">Home</a>
+    <a href="{{ url_for('login') }}">Login</a>
+    <a href="{{ url_for('register') }}">Register</a>
 </div>
-
-<div class="main">
-
-<h2>Enter Your Interests</h2>
-
-<form method="POST" onsubmit="return validateRegister()">
-
-<label>Name</label><br>
-<input type="text" id="name" name="name" required>
-
-<br><br>
-
-<label>Interest</label><br>
-
-<select id="interest" name="interest">
-
-<option value="technology">Technology</option>
-<option value="fashion">Fashion</option>
-<option value="gaming">Gaming</option>
-<option value="finance">Finance</option>
-
-</select>
-
-<br><br>
-
-<button type="submit">Register</button>
-
-</form>
-
-</div>
-
-<script src="{{ url_for('static', filename='script.js') }}"></script>
-
+<main class="main">
+    <h2>Create your account</h2>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p role="alert" class="{{ category }}">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+    <form method="POST" action="{{ url_for('register') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label for="name">Username</label><br>
+        <input type="text" id="name" name="name" minlength="3" maxlength="40" autocomplete="username" required>
+        <br><br>
+        <label for="password">Password (10–128 characters)</label><br>
+        <input type="password" id="password" name="password" minlength="10" maxlength="128" autocomplete="new-password" required>
+        <br><br>
+        <label for="interest">Interest</label><br>
+        <select id="interest" name="interest" required>
+            <option value="technology">Technology</option>
+            <option value="fashion">Fashion</option>
+            <option value="gaming">Gaming</option>
+            <option value="finance">Finance</option>
+        </select>
+        <br><br>
+        <button type="submit">Register</button>
+    </form>
+    <p>Already registered? <a href="{{ url_for('login') }}">Sign in</a>.</p>
+</main>
 </body>
 </html>
