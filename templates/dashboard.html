@@ -1,40 +1,30 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-
-<title>Dashboard</title>
-
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard | AI Personal Advertising System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-
 <body>
-
 <div class="sidebar">
-
-<h2>Menu</h2>
-
-<a href="/login">Login Page</a>
-<a href="/register">Register</a>
-
+    <h2>Menu</h2>
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    <form method="POST" action="{{ url_for('logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit">Logout</button>
+    </form>
 </div>
-
-<div class="main">
-
-<h1>Welcome to AI Based Personal Advertising System Dashboard</h1>
-
-<h2>Recommended Ads For You</h2>
-
-<ul>
-
-{% for ad in ads %}
-<li>{{ ad }}</li>
-{% endfor %}
-
-</ul>
-
-</div>
-
+<main class="main">
+    <h1>Welcome, {{ username }}!</h1>
+    <p>Your selected interest: <strong>{{ interest|title }}</strong></p>
+    <h2>Recommended ads</h2>
+    {% if ads %}
+        <ul>{% for ad in ads %}<li>{{ ad }}</li>{% endfor %}</ul>
+    {% else %}
+        <p>No recommendations are available for this interest yet.</p>
+    {% endif %}
+    <p><small>Recommendations currently use interest-category matching. A trained machine-learning model is not included in this repository yet.</small></p>
+</main>
 </body>
 </html>
