@@ -1,43 +1,10 @@
-import sqlite3
+"""Initialize the local development database with the sample advertisements.
 
-# Connect database
-conn = sqlite3.connect("ads.db")
-cursor = conn.cursor()
+Run with: python ads_data.py
+For Vercel, the application initializes the configured PostgreSQL schema on first use.
+"""
+from app import init_db
 
-# Create users table
-cursor.execute("""
-CREATE TABLE IF NOT EXISTS users(
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT,
-    interest TEXT
-)
-""")
-
-# Create ads table
-cursor.execute("""
-CREATE TABLE IF NOT EXISTS ads(
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    category TEXT,
-    ad TEXT
-)
-""")
-
-# Ads data
-ads = [
-("technology","Buy Latest Laptop with AI Processor"),
-("technology","Best Programming Courses Online"),
-("fashion","New Trending Fashion Sale"),
-("fashion","Flat 50% Off on Shoes"),
-("gaming","Buy Gaming Laptop"),
-("gaming","Valorant Skins Offer"),
-("finance","Start Forex Trading Today"),
-("finance","Invest in Crypto Safely")
-]
-
-# Insert ads
-cursor.executemany("INSERT INTO ads(category,ad) VALUES (?,?)", ads)
-
-conn.commit()
-conn.close()
-
-print("Database Created Successfully")
+if __name__ == "__main__":
+    init_db()
+    print("Database initialized successfully.")
